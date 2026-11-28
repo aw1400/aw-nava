@@ -1,34 +1,272 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AW-NAVA | مدرسه آنلاین</title>
 <style>
-:root{--bg:#0b1020;--panel:#151d33;--panel2:#1d2943;--text:#edf3ff;--muted:#9eacc9;--accent:#55d6be;--accent2:#7d8cff;--danger:#ff6d82;--line:#2b3856}*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at top,#172747 0,#0b1020 60%);color:var(--text);min-height:100vh}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:#07151b;font-weight:bold;cursor:pointer}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:var(--danger);color:#280911}button:disabled{opacity:.5}.wrap{max-width:1100px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#07121c;font-size:20px;font-weight:900}.brand h1{font-size:19px;margin:0}.brand small{color:var(--muted)}.card{background:linear-gradient(145deg,var(--panel),#121a2d);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0002}.login{max-width:460px;margin:5vh auto}.login h2{margin-top:0}.muted{color:var(--muted);font-size:13px}.field{display:grid;gap:7px;margin:13px 0}.field input,.field select,.field textarea{width:100%;border-radius:11px;padding:12px;background:#0d1527;border:1px solid var(--line);color:var(--text);outline:none}.field textarea{min-height:90px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tab{background:transparent;color:var(--muted);border:1px solid var(--line}.tab.active{background:var(--panel2);color:var(--accent);border-color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.stat{font-size:25px;font-weight:800;margin:5px 0}.section{display:none}.section.active{display:block}.list{display:grid;gap:10px}.item{padding:13px;border-radius:13px;background:#10192b;border:1px solid var(--line}.item h3{margin:0 0 8px;font-size:15px}.item p{margin:5px 0;color:var(--muted);font-size:13px}.item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.item-actions button{padding:8px 12px;font-size:13px}.pill{display:inline-block;border:1px solid var(--line);padding:4px 9px;border-radius:999px;color:var(--muted);font-size:12px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:600px}td,th{text-align:right;padding:11px;border-bottom:1px solid var(--line}th{color:var(--muted);font-size:13px}.empty{padding:20px;text-align:center;color:var(--muted)}.notice{border-right:3px solid var(--accent);padding-right:12px;margin:10px 0}.filebox{border:1px dashed var(--line);padding:14px;border-radius:12px}.footer{color:var(--muted);text-align:center;font-size:12px;padding:20px}.hidden{display:none!important}.alert{background:#342d1b;border:1px solid #746139;color:#ffdf8e;padding:12px;border-radius:12px;margin-bottom:12px;font-size:13px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.welcome h2{margin:0}.room{background:#090e19;border-radius:14px;min-height:170px;display:grid;place-items:center;color:var(--muted);border:1px solid var(--line);text-align:center;padding:20px}
-@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.wrap{padding:12px}.top{padding-bottom:12px}.login{margin:3vh auto}.card{padding:15px}}@media(max-width:420px){.grid{grid-template-columns:1fr}.brand h1{font-size:17px}}
-</style></head><body>
-<div class="wrap"><header class="top"><div class="brand"><div class="logo">AW</div><div><h1>AW-NAVA</h1><small>سامانه مدرسه آنلاین</small></div></div><div id="topActions"></div></header><main id="app"></main><footer class="footer">AW-NAVA · نمونه اولیه آموزشی · اطلاعات این نسخه فقط در همین مرورگر ذخیره می‌شود.</footer></div>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#0b1120;color:#edf2ff}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{padding:18px 22px;background:#111a2c;border-bottom:1px solid #28344a;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#70a7ff}
+.logo span{color:#fff}
+.container{max-width:1100px;margin:auto;padding:22px}
+.card{background:#141e31;border:1px solid #263650;border-radius:16px;padding:18px;margin-bottom:16px}
+.login{max-width:420px;margin:45px auto}
+h2,h3{margin-top:0}
+input,select,textarea{width:100%;padding:12px;background:#0c1526;color:#fff;border:1px solid #34445f;border-radius:10px;margin:7px 0 14px}
+button{border:0;border-radius:10px;padding:12px 16px;background:#3478f6;color:white}
+button.secondary{background:#283850}
+button.danger{background:#b83e4d}
+button.small{padding:7px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{background:#24324b}
+.tab.active{background:#3478f6}
+.stat{font-size:26px;color:#79aaff;font-weight:bold}
+.muted{color:#9eabc3;font-size:13px}
+.hidden{display:none!important}
+.item{padding:12px;background:#0e1829;border-radius:10px;margin:8px 0;border:1px solid #263650}
+footer{text-align:center;color:#8190aa;padding:25px}
+hr{border-color:#28344a}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AW-<span>NAVA</span></div>
+  <div id="headerUser" class="muted">مدرسه آنلاین</div>
+</header>
+
+<div class="container">
+<div id="loginPage" class="card login">
+<h2>ورود به AW-NAVA</h2>
+<p class="muted">نام کاربری و رمز ورود خود را وارد کنید.</p>
+<label>نام کاربری</label>
+<input id="username" placeholder="نام کاربری">
+<label>رمز عبور</label>
+<input id="password" type="password" placeholder="رمز عبور">
+<button onclick="login()" style="width:100%">ورود به حساب</button>
+<p id="loginError" style="color:#ff8181"></p>
+<hr>
+<p class="muted">حساب‌های آزمایشی: admin / teacher / student</p>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="card">
+<h2 id="welcome"></h2>
+<p id="roleText" class="muted"></p>
+<button class="secondary" onclick="logout()">خروج از حساب</button>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div id="panel"></div>
+</div>
+</div>
+
+<footer>AW-NAVA · سامانه مدیریت کلاس و مدرسه</footer>
+
 <script>
-const KEY='awnava_demo_v1';const initial={users:[{id:'admin',name:'مدیر سامانه',username:'admin',password:'123456',role:'admin',className:''},{id:'t1',name:'معلم نمونه',username:'teacher',password:'123456',role:'teacher',className:'هفتم الف'},{id:'s1',name:'دانش‌آموز نمونه',username:'student',password:'123456',role:'student',className:'هفتم الف'}],notices:[{id:1,title:'به AW-NAVA خوش آمدید',body:'این نسخه نمایشی سامانه است. برای شروع، مدیر می‌تواند حساب‌های آزمایشی ایجاد کند.',date:new Date().toLocaleDateString('fa-IR')}],tasks:[],attendance:[],schedule:[{day:'شنبه',subject:'ریاضی',time:'08:00'},{day:'شنبه',subject:'علوم',time:'10:00'},{day:'یکشنبه',subject:'فارسی',time:'09:00'}],files:[]};let db=load();let current=null;let activeTab='overview';
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(initial)}catch(e){return structuredClone(initial)}}function save(){localStorage.setItem(KEY,JSON.stringify(db))}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function loginView(){document.getElementById('topActions').innerHTML='';app.innerHTML=`<section class="card login"><h2>ورود به AW-NAVA</h2><p class="muted">نام کاربری و رمز حساب خود را وارد کنید.</p><div class="field"><label>نام کاربری</label><input id="username" autocomplete="username" placeholder="نام کاربری"></div><div class="field"><label>رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور"></div><button style="width:100%" onclick="login()">ورود</button><p class="muted" style="margin-top:15px">حساب‌های آزمایشی: مدیر <b>admin</b>، معلم <b>teacher</b>، دانش‌آموز <b>student</b> — رمز هر سه: <b>123456</b></p><div class="alert">این نسخه نمایشی است؛ از رمز واقعی یا اطلاعات واقعی دانش‌آموزان استفاده نکن.</div></section>`}
-function login(){const u=document.getElementById('username').value.trim(),p=document.getElementById('password').value;const user=db.users.find(x=>x.username===u&&x.password===p);if(!user){alert('نام کاربری یا رمز اشتباه است');return}current=user;activeTab='overview';dashboard()}
-function logout(){current=null;loginView()}
-function tabs(){let list=current.role==='admin'?[['overview','نمای کلی'],['users','مدیریت حساب‌ها'],['notices','اطلاعیه‌ها'],['tasks','تکالیف'],['attendance','حضور و غیاب'],['schedule','برنامه هفتگی'],['files','فایل‌ها'],['classroom','کلاس آنلاین']]:current.role==='teacher'?[['overview','نمای کلی'],['tasks','تکالیف'],['attendance','حضور و غیاب'],['schedule','برنامه هفتگی'],['files','فایل‌ها'],['notices','اطلاعیه‌ها'],['classroom','کلاس آنلاین']]:[['overview','نمای کلی'],['tasks','تکالیف من'],['schedule','برنامه هفتگی'],['files','فایل‌ها'],['notices','اطلاعیه‌ها'],['classroom','کلاس آنلاین']];return list.map(([id,label])=>`<button class="tab ${activeTab===id?'active':''}" onclick="setTab('${id}')">${label}</button>`).join('')}
-function setTab(t){activeTab=t;dashboard()}function dashboard(){document.getElementById('topActions').innerHTML=`<button class="secondary" onclick="logout()">خروج</button>`;app.innerHTML=`<section class="card"><div class="welcome"><div><h2>سلام، ${esc(current.name)} 👋</h2><div class="muted">${roleLabel(current.role)} · ${esc(current.className||'')}</div></div><span class="pill">حساب آزمایشی</span></div></section><div class="tabs">${tabs()}</div><div id="panel"></div>`;renderTab()}
-function roleLabel(r){return r==='admin'?'مدیر':r==='teacher'?'معلم':'دانش‌آموز'}function renderTab(){const p=document.getElementById('panel');if(!p)return;switch(activeTab){case'overview':p.innerHTML=overview();break;case'users':p.innerHTML=usersPanel();break;case'notices':p.innerHTML=noticesPanel();break;case'tasks':p.innerHTML=tasksPanel();break;case'attendance':p.innerHTML=attendancePanel();break;case'schedule':p.innerHTML=schedulePanel();break;case'files':p.innerHTML=filesPanel();break;case'classroom':p.innerHTML=classroomPanel();break}}
-function overview(){return `<div class="grid"><div class="card"><div class="muted">حساب‌ها</div><div class="stat">${db.users.length}</div></div><div class="card"><div class="muted">تکالیف</div><div class="stat">${db.tasks.length}</div></div><div class="card"><div class="muted">اطلاعیه‌ها</div><div class="stat">${db.notices.length}</div></div></div><div class="card" style="margin-top:13px"><h3>آخرین اطلاعیه‌ها</h3>${db.notices.slice().reverse().slice(0,3).map(n=>`<div class="notice"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><small class="muted">${esc(n.date)}</small></div>`).join('')||'<div class="empty">اطلاعیه‌ای وجود ندارد.</div>'}</div><div class="alert">یادآوری: این نسخه داده‌ها را فقط در مرورگر فعلی ذخیره می‌کند؛ سایر کاربران در دستگاه‌های دیگر این داده‌ها را نمی‌بینند.</div>`}
-function usersPanel(){if(current.role!=='admin')return'<div class="alert">دسترسی مدیر لازم است.</div>';return `<div class="card"><h3>ایجاد حساب</h3><div class="row"><div class="field"><label>نام و نام خانوادگی</label><input id="newName" placeholder="نام کامل"></div><div class="field"><label>نام کاربری</label><input id="newUser" placeholder="username"></div></div><div class="row"><div class="field"><label>رمز</label><input id="newPass" placeholder="رمز (برای نسخه آزمایشی)"></div><div class="field"><label>نقش</label><select id="newRole"><option value="student">دانش‌آموز</option><option value="teacher">معلم</option></select></div><div class="field"><label>کلاس</label><select id="newClass"><option value="">بدون کلاس</option><option>9/1</option><option>9/2</option><option>8/1</option><option>8/2</option><option>7/1</option><option>7/2</option></select></div></div><button onclick="addUser()">ساخت حساب</button></div><div class="card" style="margin-top:13px"><h3>حساب‌های ثبت‌شده</h3><div class="list">${db.users.map(u=>`<div class="item"><b>${esc(u.name)}</b> <span class="pill">${roleLabel(u.role)}</span><p>نام کاربری: ${esc(u.username)} · کلاس: ${esc(u.className||'—')}</p>${u.role!=='admin'?`<div class="item-actions"><button class="danger" onclick="deleteUser('${u.id}')">حذف حساب</button></div>`:''}</div>`).join('')}</div></div>`}
-function addUser(){let name=val('newName'),username=val('newUser'),password=val('newPass'),role=val('newRole'),className=val('newClass');if(!name||!username||!password){alert('نام، نام کاربری و رمز را وارد کنید.');return}if(db.users.some(u=>u.username===username)){alert('این نام کاربری قبلاً ثبت شده.');return}db.users.push({id:'u'+Date.now(),name,username,password,role,className});save();dashboard()}
-function deleteUser(id){if(confirm('حساب حذف شود؟')){db.users=db.users.filter(u=>u.id!==id);save();dashboard()}}
-function noticesPanel(){return `<div class="card"><h3>اطلاعیه‌ها</h3>${current.role==='admin'?`<div class="field"><label>عنوان</label><input id="noticeTitle" placeholder="عنوان اطلاعیه"></div><div class="field"><label>متن</label><textarea id="noticeBody" placeholder="متن اطلاعیه"></textarea></div><button onclick="addNotice()">ثبت اطلاعیه</button>`:''}<div class="list" style="margin-top:14px">${db.notices.slice().reverse().map(n=>`<div class="item"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><small class="muted">${esc(n.date)}</small>${current.role==='admin'?`<div class="item-actions"><button class="danger" onclick="deleteNotice(${n.id})">حذف</button></div>`:''}</div>`).join('')||'<div class="empty">اطلاعیه‌ای نیست.</div>'}</div></div>`}
-function addNotice(){const title=val('noticeTitle'),body=val('noticeBody');if(!title||!body)return alert('عنوان و متن را بنویس.');db.notices.push({id:Date.now(),title,body,date:new Date().toLocaleDateString('fa-IR')});save();dashboard()}function deleteNotice(id){db.notices=db.notices.filter(n=>n.id!==id);save();dashboard()}
-function tasksPanel(){const isTeacher=current.role!=='student';return `${isTeacher?`<div class="card"><h3>ایجاد تکلیف</h3><div class="field"><label>عنوان</label><input id="taskTitle" placeholder="عنوان تکلیف"></div><div class="field"><label>شرح</label><textarea id="taskDesc" placeholder="شرح و توضیحات"></textarea></div><div class="field"><label>کلاس</label><select id="taskClass"><option value="">همه کلاس‌ها</option><option>9/1</option><option>9/2</option><option>8/1</option><option>8/2</option><option>7/1</option><option>7/2</option></select></div><button onclick="addTask()">ثبت تکلیف</button></div>`:''}<div class="card" style="margin-top:13px"><h3>${current.role==='student'?'تکالیف من':'تکالیف ثبت‌شده'}</h3><div class="list">${db.tasks.filter(t=>current.role!=='student'||!t.className||t.className===current.className).slice().reverse().map(t=>`<div class="item"><b>${esc(t.title)}</b><p>${esc(t.desc)}</p><span class="pill">${esc(t.className||'همه کلاس‌ها')}</span><p class="muted">${esc(t.date)}</p>${current.role==='student'?`<div class="item-actions"><button onclick="markTask(${t.id})">${t.doneBy?.includes(current.id)?'انجام شد ✓':'علامت‌گذاری انجام‌شده'}</button></div>`:''}</div>`).join('')||'<div class="empty">تکلیفی وجود ندارد.</div>'}</div></div>`}
-function addTask(){const title=val('taskTitle'),desc=val('taskDesc'),className=val('taskClass');if(!title||!desc)return alert('عنوان و توضیح تکلیف را وارد کنید.');db.tasks.push({id:Date.now(),title,desc,className,date:new Date().toLocaleDateString('fa-IR'),doneBy:[]});save();dashboard()}function markTask(id){let t=db.tasks.find(x=>x.id===id);t.doneBy=t.doneBy||[];if(!t.doneBy.includes(current.id))t.doneBy.push(current.id);save();dashboard()}
-function attendancePanel(){const students=db.users.filter(u=>u.role==='student'&&(!current.className||u.className===current.className));return `<div class="card"><h3>حضور و غیاب</h3><p class="muted">تاریخ: ${new Date().toLocaleDateString('fa-IR')}</p>${current.role==='student'?'<p>وضعیت حضور شما را معلم ثبت می‌کند.</p>':''}<div class="list">${students.map(s=>{let a=db.attendance.find(x=>x.studentId===s.id&&x.date===today());return `<div class="item"><b>${esc(s.name)}</b><p>${esc(s.className||'')}</p>${current.role!=='student'?`<div class="item-actions"><button onclick="setAttendance('${s.id}','حاضر')">حاضر</button><button class="secondary" onclick="setAttendance('${s.id}','غایب')">غایب</button><button class="secondary" onclick="setAttendance('${s.id}','تاخیر')">تاخیر</button></div>`:`<span class="pill">وضعیت امروز: ${a?esc(a.status):'ثبت نشده'}</span>`}</div>`}).join('')||'<div class="empty">دانش‌آموزی در کلاس ثبت نشده.</div>'}</div></div>`}function today(){return new Date().toLocaleDateString('fa-IR')}function setAttendance(studentId,status){let a=db.attendance.find(x=>x.studentId===studentId&&x.date===today());if(a)a.status=status;else db.attendance.push({studentId,status,date:today(),by:current.id});save();dashboard()}
-function schedulePanel(){return `<div class="card"><h3>برنامه هفتگی</h3>${current.role==='admin'||current.role==='teacher'?`<div class="row"><div class="field"><label>روز</label><select id="schDay"><option>شنبه</option><option>یکشنبه</option><option>دوشنبه</option><option>سه‌شنبه</option><option>چهارشنبه</option><option>پنجشنبه</option></select></div><div class="field"><label>درس</label><input id="schSubject" placeholder="نام درس"></div><div class="field"><label>ساعت</label><input id="schTime" placeholder="10:00"></div></div><button onclick="addSchedule()">افزودن برنامه</button>`:''}<div class="list" style="margin-top:12px">${db.schedule.map((s,i)=>`<div class="item"><b>${esc(s.day)} · ${esc(s.time)}</b><p>${esc(s.subject)}</p>${current.role==='admin'?`<div class="item-actions"><button class="danger" onclick="removeSchedule(${i})">حذف</button></div>`:''}</div>`).join('')||'<div class="empty">برنامه‌ای ثبت نشده.</div>'}</div></div>`}function addSchedule(){const day=val('schDay'),subject=val('schSubject'),time=val('schTime');if(!subject||!time)return alert('درس و ساعت لازم است.');db.schedule.push({day,subject,time});save();dashboard()}function removeSchedule(i){db.schedule.splice(i,1);save();dashboard()}
-function filesPanel(){return `<div class="card"><h3>فایل‌های آموزشی</h3>${current.role==='admin'||current.role==='teacher'?`<div class="field"><label>عنوان فایل/لینک</label><input id="fileName" placeholder="نام فایل"></div><div class="field"><label>لینک فایل (URL)</label><input id="fileUrl" placeholder="https://..."></div><button onclick="addFile()">ثبت لینک</button>`:''}<div class="list" style="margin-top:12px">${db.files.map((f,i)=>`<div class="item"><b>${esc(f.name)}</b><p><a style="color:var(--accent)" href="${esc(f.url)}" target="_blank" rel="noopener">بازکردن فایل</a></p>${current.role==='admin'?`<button class="danger" onclick="deleteFile(${i})">حذف</button>`:''}</div>`).join('')||'<div class="empty">فایلی اضافه نشده.</div>'}</div><div class="alert">در این نمونه فایل‌ها با لینک ثبت می‌شوند، نه آپلود امن به سرور.</div></div>`}function addFile(){let name=val('fileName'),url=val('fileUrl');if(!name||!url)return alert('نام و لینک لازم است.');db.files.push({name,url});save();dashboard()}function deleteFile(i){db.files.splice(i,1);save();dashboard()}
-function classroomPanel(){return `<div class="card"><h3>کلاس آنلاین</h3><div class="room"><div><h2>🎥 کلاس مجازی</h2><p>صفحه آماده اتصال سرویس ویدیویی است؛ تماس زنده در این نسخه فعال نیست.</p><span class="pill">اتاق: ${esc(current.className||'عمومی')}</span></div></div><p class="muted">برای تماس واقعی، باید سرویس ویدیو و backend امن متصل شود.</p></div>`}
-function val(id){return document.getElementById(id)?.value.trim()||''}
-const app=document.getElementById('app');loginView();
-</script></body></html>
+const CLASSES=["9/1","9/2","8/1","8/2","7/1","7/2"];
+
+function getData(key, fallback){
+  try{return JSON.parse(localStorage.getItem(key)) ?? fallback}
+  catch{return fallback}
+}
+function save(key,value){localStorage.setItem(key,JSON.stringify(value))}
+
+function defaultUsers(){
+ return [
+  {username:"admin",password:"AW-Nava!2026",name:"مدیر مدرسه",role:"admin",className:""},
+  {username:"teacher",password:"Teacher123",name:"معلم آزمایشی",role:"teacher",className:"9/1"},
+  {username:"student",password:"Student123",name:"دانش‌آموز آزمایشی",role:"student",className:"9/1"}
+ ]
+}
+if(!localStorage.getItem("awnava_users"))save("awnava_users",defaultUsers());
+if(!localStorage.getItem("awnava_tasks"))save("awnava_tasks",[]);
+if(!localStorage.getItem("awnava_announcements"))save("awnava_announcements",[]);
+if(!localStorage.getItem("awnava_attendance"))save("awnava_attendance",[]);
+
+let currentUser=null;
+let currentTab="home";
+
+function login(){
+ let u=document.getElementById("username").value.trim();
+ let p=document.getElementById("password").value;
+ let users=getData("awnava_users",defaultUsers());
+ let found=users.find(x=>x.username===u&&x.password===p);
+ if(!found){
+  document.getElementById("loginError").textContent="نام کاربری یا رمز عبور اشتباه است.";
+  return;
+ }
+ currentUser=found;
+ document.getElementById("loginPage").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("headerUser").textContent=found.name;
+ document.getElementById("welcome").textContent="سلام "+found.name+" 👋";
+ document.getElementById("roleText").textContent=
+ found.role==="admin"?"پنل مدیریت":found.role==="teacher"?"پنل معلم · کلاس "+found.className:"پنل دانش‌آموز · کلاس "+found.className;
+ makeTabs();
+ showTab("home");
+}
+
+function logout(){
+ currentUser=null;
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("loginPage").classList.remove("hidden");
+ document.getElementById("username").value="";
+ document.getElementById("password").value="";
+ document.getElementById("headerUser").textContent="مدرسه آنلاین";
+}
+
+function makeTabs(){
+ let list=[["home","خانه"],["classes","کلاس‌ها"],["tasks","تکالیف"],["announcements","اطلاعیه‌ها"]];
+ if(currentUser.role==="admin")list.push(["users","مدیریت کاربران"]);
+ if(currentUser.role==="teacher"||currentUser.role==="admin")list.push(["attendance","حضور و غیاب"]);
+ document.getElementById("tabs").innerHTML=list.map(t=>
+ `<button class="tab" id="tab_${t[0]}" onclick="showTab('${t[0]}')">${t[1]}</button>`
+ ).join("");
+}
+
+function showTab(t){
+ currentTab=t;
+ document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+ let active=document.getElementById("tab_"+t);if(active)active.classList.add("active");
+ if(t==="home")homePanel();
+ if(t==="classes")classesPanel();
+ if(t==="tasks")tasksPanel();
+ if(t==="announcements")annPanel();
+ if(t==="users")usersPanel();
+ if(t==="attendance")attendancePanel();
+}
+
+function homePanel(){
+ let users=getData("awnava_users",[]);
+ let tasks=getData("awnava_tasks",[]);
+ let ann=getData("awnava_announcements",[]);
+ document.getElementById("panel").innerHTML=`
+ <div class="grid">
+ <div class="card"><div class="muted">کلاس‌های مدرسه</div><div class="stat">۶</div></div>
+ <div class="card"><div class="muted">حساب‌های ثبت‌شده</div><div class="stat">${users.length}</div></div>
+ <div class="card"><div class="muted">تکالیف</div><div class="stat">${tasks.length}</div></div>
+ <div class="card"><div class="muted">اطلاعیه‌ها</div><div class="stat">${ann.length}</div></div>
+ </div>
+ <div class="card"><h3>خوش آمدید</h3><p>از منوی بالا برای دسترسی به بخش‌های مختلف مدرسه استفاده کنید.</p></div>`;
+}
+
+function classesPanel(){
+ let users=getData("awnava_users",[]);
+ document.getElementById("panel").innerHTML=`<h3>کلاس‌های مدرسه</h3><div class="grid">`+
+ CLASSES.map(c=>`<div class="card"><h3>کلاس ${c}</h3>
+ <p class="muted">دانش‌آموزان: ${users.filter(u=>u.role==="student"&&u.className===c).length}</p>
+ <p class="muted">معلمان: ${users.filter(u=>u.role==="teacher"&&u.className===c).length}</p></div>`).join("")+`</div>`;
+}
+
+function tasksPanel(){
+ let tasks=getData("awnava_tasks",[]);
+ if(currentUser.role==="student")tasks=tasks.filter(t=>t.className===currentUser.className);
+ let form=currentUser.role==="teacher"||currentUser.role==="admin"?`
+ <div class="card"><h3>ثبت تکلیف جدید</h3>
+ <input id="taskTitle" placeholder="عنوان تکلیف">
+ <textarea id="taskDesc" placeholder="توضیحات تکلیف"></textarea>
+ <select id="taskClass">${CLASSES.map(c=>`<option>${c}</option>`).join("")}</select>
+ <button onclick="addTask()">ثبت تکلیف</button></div>`:"";
+ document.getElementById("panel").innerHTML=form+`<div class="card"><h3>فهرست تکالیف</h3>`+
+ (tasks.length?tasks.map(t=>`<div class="item"><b>${esc(t.title)}</b> · کلاس ${t.className}<p>${esc(t.desc)}</p><span class="muted">${t.date||""}</span></div>`).join(""):"<p>تکلیفی ثبت نشده.</p>")+`</div>`;
+}
+function addTask(){
+ let title=document.getElementById("taskTitle").value.trim();
+ if(!title)return alert("عنوان تکلیف را وارد کنید.");
+ let tasks=getData("awnava_tasks",[]);
+ tasks.unshift({title,desc:document.getElementById("taskDesc").value,className:document.getElementById("taskClass").value,date:new Date().toLocaleDateString("fa-IR")});
+ save("awnava_tasks",tasks);tasksPanel();
+}
+
+function annPanel(){
+ let a=getData("awnava_announcements",[]);
+ let form=currentUser.role==="admin"||currentUser.role==="teacher"?`
+ <div class="card"><h3>ثبت اطلاعیه</h3>
+ <input id="annTitle" placeholder="عنوان اطلاعیه">
+ <textarea id="annText" placeholder="متن اطلاعیه"></textarea>
+ <button onclick="addAnn()">انتشار اطلاعیه</button></div>`:"";
+ document.getElementById("panel").innerHTML=form+`<div class="card"><h3>اطلاعیه‌ها</h3>`+
+ (a.length?a.map(x=>`<div class="item"><b>${esc(x.title)}</b><p>${esc(x.text)}</p><span class="muted">${x.date}</span></div>`).join(""):"<p>اطلاعیه‌ای وجود ندارد.</p>")+`</div>`;
+}
+function addAnn(){
+ let title=document.getElementById("annTitle").value.trim(),txt=document.getElementById("annText").value.trim();
+ if(!title||!txt)return alert("عنوان و متن را وارد کنید.");
+ let a=getData("awnava_announcements",[]);
+ a.unshift({title,text:txt,date:new Date().toLocaleDateString("fa-IR")});
+ save("awnava_announcements",a);annPanel();
+}
+
+function usersPanel(){
+ if(currentUser.role!=="admin")return;
+ let users=getData("awnava_users",[]);
+ document.getElementById("panel").innerHTML=`
+ <div class="card"><h3>ساخت حساب جدید</h3>
+ <input id="newName" placeholder="نام و نام خانوادگی">
+ <input id="newUsername" placeholder="نام کاربری">
+ <input id="newPassword" placeholder="رمز عبور">
+ <select id="newRole" onchange="toggleClass()">
+ <option value="student">دانش‌آموز</option><option value="teacher">معلم</option>
+ </select>
+ <select id="newClass">${CLASSES.map(c=>`<option value="${c}">${c}</option>`).join("")}</select>
+ <button onclick="addUser()">ساخت حساب</button></div>
+ <div class="card"><h3>کاربران ثبت‌شده</h3>
+ ${users.map((u,i)=>`<div class="item"><b>${esc(u.name)}</b><p>نام کاربری: ${esc(u.username)} · نقش: ${u.role==="teacher"?"معلم":"دانش‌آموز"} · کلاس ${u.className||"—"}</p>
+ ${u.role!=="admin"?`<button class="danger small" onclick="deleteUser(${i})">حذف حساب</button>`:""}</div>`).join("")}</div>`;
+}
+function toggleClass(){}
+function addUser(){
+ let name=document.getElementById("newName").value.trim(),
+ username=document.getElementById("newUsername").value.trim(),
+ password=document.getElementById("newPassword").value,
+ role=document.getElementById("newRole").value,
+ className=document.getElementById("newClass").value;
+ if(!name||!username||!password)return alert("همه فیلدها را پر کنید.");
+ let users=getData("awnava_users",[]);
+ if(users.some(u=>u.username===username))return alert("این نام کاربری قبلاً ثبت شده.");
+ users.push({name,username,password,role,className});
+ save("awnava_users",users);
+ usersPanel();alert("حساب ساخته شد.");
+}
+function deleteUser(i){
+ if(!confirm("این حساب حذف شود؟"))return;
+ let users=getData("awnava_users",[]);
+ users.splice(i,1);save("awnava_users",users);usersPanel();
+}
+
+function attendancePanel(){
+ let users=getData("awnava_users",[]),records=getData("awnava_attendance",[]);
+ let teacherClass=currentUser.role==="teacher"?currentUser.className:null;
+ let eligible=users.filter(u=>u.role==="student"&&(!teacherClass||u.className===teacherClass));
+ document.getElementById("panel").innerHTML=`
+ <div class="card"><h3>ثبت حضور و غیاب</h3>
+ <select id="attClass" onchange="attendancePanel()">${CLASSES.map(c=>`<option ${teacherClass===c?"selected":""}>${c}</option>`).join("")}</select>
+ <p class="muted">تاریخ: ${new Date().toLocaleDateString("fa-IR")}</p>
+ <div id="attendanceList">${eligible.filter(u=>u.className===document.getElementById("attClass")?.value||!document.getElementById("attClass")).map(u=>`
+ <div class="item">${esc(u.name)}
+ <select id="att_${encodeURIComponent(u.username)}">
+ <option value="present">حاضر</option><option value="absent">غایب</option><option value="late">با تأخیر</option>
+ </select></div>`).join("")}</div>
+ <button onclick="saveAttendance()">ذخیره حضور و غیاب</button></div>
+ <div class="card"><h3>سوابق ثبت‌شده</h3>${records.slice(0,30).map(r=>`<div class="item">${r.date} · کلاس ${r.className} · ${esc(r.student)} · ${r.status}</div>`).join("")}</div>`;
+}
+function saveAttendance(){
+ let cls=document.getElementById("attClass").value;
+ let users=getData("awnava_users",[]).filter(u=>u.role==="student"&&u.className===cls);
+ let records=getData("awnava_attendance",[]);
+ users.forEach(u=>{
+ let el=document.getElementById("att_"+encodeURIComponent(u.username));
+ if(el)records.unshift({student:u.name,className:cls,status:el.value,date:new Date().toLocaleDateString("fa-IR")});
+ });
+ save("awnava_attendance",records);alert("حضور و غیاب ذخیره شد.");
+ attendancePanel();
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+</script>
+</body>
+</html>
